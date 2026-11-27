@@ -1,0 +1,80 @@
+/* ~/.config/wlogout/style.css */
+
+* {
+  background-image: none;
+  font-family: "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+window {
+  background-color: rgba(8, 8, 8, 0.78);
+}
+
+button {
+  color: #bdbdbd;
+  background-color: rgba(19, 19, 19, 0.94);
+  border: 1px solid rgba(180, 180, 180, 0.13);
+  border-radius: 32px;
+  padding-top: 8em;
+  background-repeat: no-repeat;
+  background-position: center 38%;
+  background-size: 24%;
+  background-blend-mode: luminosity;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Subtle hover */
+button:focus,
+button:hover {
+  background-color: #292929;
+  color: #e0e0e0;
+  border-color: rgba(200, 200, 200, 0.32);
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.45);
+  background-size: 26%;
+}
+
+/* Muted warning colors */
+#reboot:hover,
+#reboot:focus {
+  background-color: #393326;
+  color: #c9b88d;
+  border-color: rgba(201, 184, 141, 0.25);
+}
+
+#shutdown:hover,
+#shutdown:focus {
+  background-color: #392a2a;
+  color: #c99b9b;
+  border-color: rgba(201, 155, 155, 0.25);
+}
+
+/* Neutralize purple/blue icon colors */
+#lock,
+#logout,
+#suspend,
+#reboot,
+#shutdown {
+  -gtk-icon-effect: dim;
+}
+
+#lock {
+  background-image: image(url("/usr/share/wlogout/icons/lock.png"), url("/usr/local/share/wlogout/icons/lock.png"));
+}
+
+#logout {
+  background-image: image(url("/usr/share/wlogout/icons/logout.png"), url("/usr/local/share/wlogout/icons/logout.png"));
+}
+
+#suspend {
+  background-image: image(url("/usr/share/wlogout/icons/suspend.png"), url("/usr/local/share/wlogout/icons/suspend.png"));
+}
+
+#reboot {
+  background-image: image(url("/usr/share/wlogout/icons/reboot.png"), url("/usr/local/share/wlogout/icons/reboot.png"));
+}
+
+#shutdown {
+  background-image: image(url("/usr/share/wlogout/icons/shutdown.png"), url("/usr/local/share/wlogout/icons/shutdown.png"));
+}

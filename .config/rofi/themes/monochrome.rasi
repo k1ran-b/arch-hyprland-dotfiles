@@ -1,0 +1,144 @@
+/**
+ * Compact charcoal Rofi theme
+ * Rofi 1.7.3
+ */
+
+configuration {
+    modi: "drun,run,filebrowser,window";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    display-drun: "APPS";
+    display-run: "RUN";
+    display-filebrowser: "FILES";
+    display-window: "WINDOWS";
+    font: "Inter 10";
+    matching: "fuzzy";
+    sort: true;
+    sorting-method: "fzf";
+    hover-select: false;
+    scroll-method: 1;
+}
+
+* {
+    background: #121212;
+    background-color: #121212;
+    foreground: #d4d4d4;
+    text-color: #d4d4d4;
+    border-color: #303030;
+    spacing: 0;
+}
+
+window {
+    width: 560px;
+    border: 1px;
+    border-color: #303030;
+    border-radius: 10px;
+    padding: 12px;
+    background-color: #121212;
+}
+
+mainbox {
+    spacing: 8px;
+    background-color: transparent;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    padding: 8px 10px;
+    border: 1px;
+    border-radius: 7px;
+    border-color: #303030;
+    background-color: #1c1c1c;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    padding: 0px 8px 0px 2px;
+    background-color: transparent;
+    text-color: #858585;
+}
+
+entry {
+    background-color: transparent;
+    text-color: #eeeeee;
+    placeholder: "Search...";
+    placeholder-color: #666666;
+}
+
+listview {
+    columns: 1;
+    lines: 8;
+    fixed-height: true;
+    fixed-columns: true;
+    cycle: false;
+    scrollbar: true;
+    spacing: 3px;
+    background-color: transparent;
+}
+
+element {
+    padding: 6px 8px;
+    border-radius: 6px;
+    background-color: transparent;
+    text-color: #d4d4d4;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: #d4d4d4;
+}
+
+element selected.normal {
+    background-color: #292929;
+    text-color: #ffffff;
+    border: 1px;
+    border-color: #3a3a3a;
+}
+
+element alternate.normal {
+    background-color: transparent;
+    text-color: #c0c0c0;
+}
+
+element-icon {
+    size: 24px;
+    background-color: transparent;
+    margin: 0px 8px 0px 0px;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
+
+scrollbar {
+    width: 4px;
+    border: 0px;
+    handle-width: 4px;
+    background-color: #1c1c1c;
+    handle-color: #666666;
+}
+
+message {
+    padding: 8px;
+    background-color: transparent;
+    text-color: #858585;
+}
+
+mode-switcher {
+    spacing: 4px;
+    background-color: transparent;
+}
+
+button {
+    padding: 5px 8px;
+    border-radius: 5px;
+    background-color: #1c1c1c;
+    text-color: #858585;
+}
+
+button selected {
+    background-color: #292929;
+    text-color: #eeeeee;
+}

@@ -1,0 +1,87 @@
+
+/**
+ * Rofi Configuration
+ * Theme: Neutral / Monochrome
+ **/
+
+configuration {
+    /* General */
+    modi: "drun,run,filebrowser,window";
+    case-sensitive: false;
+    cycle: true;
+    scroll-method: 0;
+    normalize-match: true;
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+
+    /* Matching */
+    matching: "fuzzy";
+    tokenize: true;
+
+    /* Application launcher */
+    drun-categories: "";
+    drun-match-fields: "name,generic,exec,categories,keywords";
+    drun-display-format: "{name}";
+    drun-show-actions: false;
+    drun-url-launcher: "xdg-open";
+    drun-use-desktop-cache: false;
+    drun-reload-desktop-cache: false;
+
+    drun {
+        parse-user: true;
+        parse-system: true;
+    }
+
+    /* Run */
+    run-command: "{cmd}";
+    run-list-command: "";
+    run-shell-command: "{terminal} -e {cmd}";
+
+    run,drun {
+        fallback-icon: "application-x-addon";
+    }
+
+    /* Window switcher */
+    window-match-fields: "title,class,role,name,desktop";
+    window-format: "{w} - {c} - {t:0}";
+    window-thumbnail: false;
+
+    /* SSH */
+    ssh-client: "ssh";
+    ssh-command: "{terminal} -e {ssh-client} {host} [-p {port}]";
+    parse-hosts: true;
+    parse-known-hosts: true;
+
+    /* History */
+    disable-history: false;
+    sorting-method: "normal";
+    max-history-size: 25;
+
+    /* Display labels */
+    display-window: "Windows";
+    display-windowcd: "Window CD";
+    display-run: "Run";
+    display-ssh: "SSH";
+    display-drun: "Apps";
+    display-combi: "Combi";
+    display-keys: "Keys";
+    display-filebrowser: "Files";
+
+    /* General appearance / behavior */
+    terminal: "rofi-sensible-terminal";
+    font: "Inter 10";
+    threads: 0;
+    click-to-exit: true;
+
+    /* File browser */
+    filebrowser {
+        directories-first: true;
+        sorting-method: "name";
+    }
+
+    /* Timeout */
+    timeout {
+        action: "kb-cancel";
+        delay: 0;
+    }
+}

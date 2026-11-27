@@ -1,0 +1,159 @@
+
+{
+  "layer": "top",
+  "position": "top",
+  "height": 40,
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+  "margin-bottom": 0,
+  "spacing": 0,
+  "reload_style_on_change": true,
+
+  "modules-left": ["hyprland/workspaces", "wlr/taskbar"],
+  "modules-center": ["clock"],
+  "modules-right": ["group/stats", "pulseaudio", "group/system"],
+
+  "hyprland/workspaces": {
+    "all-outputs": false,
+    "active-only": false,
+    "show-special": false,
+    "on-click": "activate",
+    "format": "{icon}",
+    "format-icons": {
+      "1": "1", "2": "2", "3": "3", "4": "4", "5": "5",
+      "6": "6", "7": "7", "8": "8", "9": "9", "10": "0",
+      "default": "{id}"
+    },
+    "persistent-workspaces": {
+      "HDMI-A-3": [1, 2, 3, 4, 5],
+      "HDMI-A-1": [1, 2, 3, 4, 5],
+      "VGA-1": [6, 7, 8, 9, 10]
+    }
+  },
+
+  "wlr/taskbar": {
+    "format": "{icon}",
+    "icon-size": 20,
+    "icon-theme": "Papirus-Dark",
+    "all-outputs": false,
+    "tooltip-format": "{title}",
+    "on-click": "activate",
+    "on-click-middle": "close",
+    "on-click-right": "minimize"
+  },
+
+  "clock": {
+    "interval": 1,
+    "format": "{:%I:%M %p  %b %d}",
+    "format-alt": "{:%A, %B %d, %Y  %I:%M:%S %p}",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "month",
+      "weeks-pos": "right",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#dddddd'><b>{}</b></span>",
+        "days": "<span color='#aaaaaa'>{}</span>",
+        "weeks": "<span color='#777777'>W{}</span>",
+        "weekdays": "<span color='#aaaaaa'><b>{}</b></span>",
+        "today": "<span color='#111111' bgcolor='#cccccc'><b>{}</b></span>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    }
+  },
+
+  "group/stats": {
+    "orientation": "horizontal",
+    "modules": [
+      "cpu",
+      "temperature",
+      "memory",
+      "network"
+    ]
+  },
+
+  "cpu": {
+    "interval": 2,
+    "format": "󰻠  {usage}%",
+    "states": {
+      "warning": 70,
+      "critical": 90
+    },
+    "tooltip-format": "CPU usage: {usage}%"
+  },
+
+  "temperature": {
+    // hwmon-path is machine-specific — find yours with: ls /sys/class/hwmon/hwmon*/temp*_input
+    // then pick the one that corresponds to your CPU (e.g. hwmon0, hwmon1, hwmon2...)
+    "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+    "interval": 2,
+    "critical-threshold": 80,
+    "format": "󰔏  {temperatureC}°C",
+    "format-critical": "󰔏  {temperatureC}°C",
+    "tooltip-format": "CPU temperature: {temperatureC}°C ({temperatureF}°F)"
+  },
+
+  "memory": {
+    "interval": 2,
+    "format": "󰍛  {used:0.2f} GB",
+    "tooltip-format": "RAM: {used:0.2f} / {total:0.2f} GiB ({percentage}%)\nSwap: {swapUsed:0.2f} / {swapTotal:0.2f} GiB",
+    "states": {
+      "warning": 70,
+      "critical": 90
+    },
+    "on-click": "foot -e btop"
+  },
+
+  "network": {
+    "interval": 2,
+    "format-wifi": "󰤨  ↓{bandwidthDownBytes} ↑{bandwidthUpBytes}",
+    "format-ethernet": "󰈀  ↓{bandwidthDownBytes}",
+    "format-linked": "󰈀 no IP",
+    "format-disconnected": "󰤭 Offline",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ifname}: {ipaddr}/{cidr}\nGateway: {gwaddr}",
+    "tooltip-format-ethernet": "{ifname}: {ipaddr}/{cidr}\nGateway: {gwaddr}",
+    "tooltip-format-disconnected": "No connection",
+    "on-click": "nm-connection-editor"
+  },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟 Muted",
+    "format-bluetooth": "{icon}  {volume}%",
+    "format-bluetooth-muted": "󰝟  Muted",
+    "format-icons": {
+      "default": ["󰕿", "󰖀", "󰕾"],
+      "headphone": "󰋋"
+    },
+    "scroll-step": 5,
+    "max-volume": 100,
+    "on-click": "pavucontrol",
+    "tooltip-format": "{desc}"
+  },
+
+  "group/system": {
+    "orientation": "horizontal",
+    "modules": [
+      "custom/uptime",
+      "custom/power"
+    ]
+  },
+
+  "custom/uptime": {
+    "exec": "$HOME/.config/waybar/scripts/uptime.sh",
+    "return-type": "json",
+    "interval": 30,
+    "format": "󰅐  {}"
+  },
+
+  "custom/power": {
+    "format": "󰐥",
+    "tooltip-format": "Power menu",
+    "on-click": "pkill wlogout || wlogout -p layer-shell -b 5 -c 18 -r 18 -T 280 -B 280 -L 150 -R 150"
+  }
+}

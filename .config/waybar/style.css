@@ -1,0 +1,177 @@
+
+/* ==========================================
+   WAYBAR - TOKYO NIGHT CHARCOAL
+   Neutral monochrome edition
+   ========================================== */
+
+@define-color bg       #080808;
+@define-color bar      #202020;
+@define-color fg       #d4d4d4;
+@define-color fg-hi    #f0f0f0;
+@define-color fg-dim   #858585;
+@define-color danger   #e06c75;
+@define-color warn     #d7ba7d;
+
+* {
+    font-family: "Inter", "Symbols Nerd Font", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    text-shadow: none;
+    box-shadow: none;
+    transition: none;
+}
+
+/* Main bar */
+window#waybar {
+    background: rgba(18, 18, 18, 0.9);
+    color: @fg;
+    border-radius: 0;
+}
+
+/* Tooltips */
+tooltip {
+    background: #111111;
+    color: @fg;
+    border: 1px solid #383838;
+    border-radius: 10px;
+}
+
+tooltip label {
+    color: @fg;
+    padding: 5px 7px;
+}
+
+/* Main section pills */
+#workspaces,
+#taskbar,
+#clock,
+#stats,
+#pulseaudio,
+#system {
+    background: @bg;
+    color: @fg;
+
+    border-bottom: 2px solid #292929;
+    border-radius: 8px;
+
+    margin: 4px;
+    padding: 0 7px;
+}
+
+/* Workspaces */
+#workspaces button {
+    background: transparent;
+    background-image: none;
+
+    color: @fg-dim;
+
+    padding: 0 10px;
+    margin: 3px 2px;
+    border-radius: 9px;
+}
+
+#workspaces button.empty {
+    color: #555555;
+}
+
+#workspaces button.visible {
+    color: @fg-hi;
+}
+
+#workspaces button.active {
+    background: #d4d4d4;
+    color: #111111;
+}
+
+#workspaces button.urgent {
+    background: @danger;
+    color: #111111;
+}
+
+/* Taskbar */
+#taskbar button {
+    background: transparent;
+    background-image: none;
+
+    padding: 0 7px;
+    margin: 3px 1px;
+    border-radius: 9px;
+}
+
+#taskbar button.active {
+    background: #292929;
+}
+
+/* Clock */
+#clock {
+    padding: 0 18px;
+    color: @fg-hi;
+    font-weight: 600;
+}
+
+/* System stats */
+#cpu,
+#temperature,
+#memory,
+#network {
+    padding: 0 10px;
+    color: @fg;
+}
+
+#cpu.warning,
+#memory.warning {
+    color: @warn;
+}
+
+#cpu.critical,
+#temperature.critical,
+#memory.critical {
+    color: @danger;
+}
+
+#network.disconnected {
+    color: @danger;
+}
+
+#network.linked {
+    color: @warn;
+}
+
+/* Audio */
+#pulseaudio {
+    padding: 0 12px;
+}
+
+#pulseaudio.muted {
+    color: @fg-dim;
+}
+
+/* System */
+#custom-uptime {
+    padding: 0 12px;
+    color: @fg;
+}
+
+#custom-power {
+    background: #d4d4d4;
+    color: #111111;
+
+    border-radius: 10px;
+    margin: 3px 0;
+    padding: 0 13px;
+
+    font-size: 15px;
+}
+
+#cpu         { min-width: 45px; }
+#temperature { min-width: 45px; }
+#memory      { min-width: 45px; }
+#network      { min-width: 90px; }
